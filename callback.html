@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mendeley Auth Callback</title>
+</head>
+<body>
+<h2>Autorización completada</h2>
+<p>Si ves esto, copia el código de la URL y pégalo en Excel.</p>
+
+<script>
+// Muestra el "code" de Mendeley directamente en pantalla
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+
+if (code) {
+    document.body.innerHTML += `<p><strong>CODE:</strong> ${code}</p>`;
+} else {
+    document.body.innerHTML += "<p>No se encontró código.</p>";
+}
+</script>
+
+</body>
+</html>
